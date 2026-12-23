@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpeakWorld AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+}
+header{
+ padding:22px;
+ background:#151d35;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b9cff}
+.hero{text-align:center;padding:45px 20px}
+.hero h1{font-size:34px}
+.hero p{color:#b9c3df;line-height:1.6}
+.languages{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:12px;margin:25px 0;
+}
+.languages button,.start{
+ border:0;border-radius:12px;padding:14px 20px;
+ background:#293454;color:white;font-size:16px;
+}
+.languages button.active,.start{
+ background:#6758ef;color:white;
+}
+.start{width:100%;font-weight:bold;margin-top:15px}
+.container{padding:20px;max-width:600px;margin:auto}
+.card{
+ background:#17213a;padding:20px;
+ border-radius:18px;margin:15px 0;
+ border:1px solid #29385c;
+}
+.card h3{margin-top:0}
+.card p{color:#bdc7dc}
+button{cursor:pointer}
+#message{color:#a9b7ff;text-align:center;margin-top:15px}
+footer{text-align:center;color:#8995b1;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌍 SpeakWorld AI</div>
+ <div>✨ AI Tutor</div>
+</header>
+
+<div class="hero">
+ <h1>Speak a New Language!</h1>
+ <p>Learn English, Urdu and Hindi with your AI language learning companion.</p>
+
+ <h3>Choose Your Language</h3>
+ <div class="languages">
+  <button class="active" onclick="choose('English',this)">🇬🇧 English</button>
+  <button onclick="choose('Urdu',this)">🇵🇰 Urdu</button>
+  <button onclick="choose('Hindi',this)">🇮🇳 Hindi</button>
+ </div>
+
+ <button class="start" onclick="startLearning()">Start Learning 🚀</button>
+ <p id="message">Your language journey starts here!</p>
+</div>
+
+<div class="container">
+ <div class="card">
+  <h3>📚 Daily Vocabulary</h3>
+  <p id="word">Hello — Assalamualaikum — Namaste</p>
+  <button class="start" onclick="speakWord()">🔊 Listen</button>
+ </div>
+
+ <div class="card">
+  <h3>🎤 Speaking Practice</h3>
+  <p>Practice speaking every day and improve your confidence.</p>
+  <button class="start" onclick="practice()">Start Speaking</button>
+ </div>
+
+ <div class="card">
+  <h3>🧠 Daily Learning</h3>
+  <p>Learn new words and improve your language skills.</p>
+ </div>
+</div>
+
+<footer>© 2026 SpeakWorld AI | Learn Without Limits 🌍</footer>
+
+<script>
+let selected="English";
+
+function choose(language,button){
+ selected=language;
+ document.querySelectorAll('.languages button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('message').innerText=
+ "You selected "+language+"!";
+}
+
+function startLearning(){
+ document.getElementById('message').innerText=
+ "Welcome! Your "+selected+" lesson is ready.";
+}
+
+function speakWord(){
+ let words={
+ English:"Hello, how are you?",
+ Urdu:"Assalamualaikum, aap kaise hain?",
+ Hindi:"Namaste, aap kaise hain?"
+ };
+ let speech=new SpeechSynthesisUtterance(words[selected]);
+ speech.lang=selected==="English"?"en-US":
+ selected==="Urdu"?"ur-PK":"hi-IN";
+ speechSynthesis.speak(speech);
+}
+
+function practice(){
+ document.getElementById('message').innerText=
+ "Say: Hello, how are you?";
+}
+</script>
+
+</body>
+</html>
